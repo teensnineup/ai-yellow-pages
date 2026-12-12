@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/llms.txt",
+      "destination": "/api/llms"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/discovery?type=robots"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/discovery?type=sitemap"
+    },
+    {
+      "source": "/biz/:slug/llms.txt",
+      "destination": "/api/llms?slug=:slug"
+    },
+    {
+      "source": "/biz/:slug",
+      "destination": "/api/biz?slug=:slug"
+    }
+  ]
+}

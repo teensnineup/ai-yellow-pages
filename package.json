@@ -1,0 +1,1 @@
+{"description":"AI 黃頁：俾 AI 檢索嘅 llms.txt 商戶目錄","engines":{"node":">=18"},"name":"ai-yellow-pages","private":true,"scripts":{"dev":"node dev-server.js","test":"node test/smoke.js"},"version":"0.1.0"}

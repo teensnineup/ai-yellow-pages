@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 黃頁 — 俾 AI 搵到你間公司</title>
+<meta name="description" content="AI 黃頁係俾 AI 檢索嘅香港商戶目錄：商戶免註冊上架，生成黃頁頁面同 llms.txt，等 AI 搵到、睇得明、敢推薦。">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="topbar">
+  <span data-i18n="topbar">香港商戶目錄 · 俾 AI 睇嘅一本</span>
+  <span class="langs">
+    <button type="button" data-lang="zh-Hant">繁</button><button type="button" data-lang="zh-Hans">简</button><button type="button" data-lang="en">EN</button>
+  </span>
+</div>
+<header>
+  <a class="logo" href="/">AI<span>黃頁</span></a>
+  <nav>
+    <a href="#directory" data-i18n="nav_directory">商戶目錄</a>
+    <a href="#submit" data-i18n="nav_submit">免費上架</a>
+    <a href="#edit" data-i18n="nav_edit">編輯資料</a>
+    <a href="/llms.txt">llms.txt</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="kicker" data-i18n="kicker">以前揭黃頁，而家問 AI</p>
+    <h1 data-i18n="hero_title">客人問 AI，AI 要搵到你。</h1>
+    <p class="lede" data-i18n="hero_lede">將你間公司嘅資料，整理成 AI 睇得明嘅格式。免註冊，幾分鐘上架，之後用編輯密碼自己改。</p>
+    <a class="btn" href="#submit" data-i18n="hero_cta">免費上架我間公司 →</a>
+    <div class="hero-note">
+      <span data-i18n="note1">唔使開戶口</span><span data-i18n="note2">唔使識寫程式</span><span data-i18n="note3">上架即有 llms.txt</span>
+    </div>
+  </section>
+
+  <section id="detail" hidden></section>
+
+  <section id="directory">
+    <div class="section-head"><h2 data-i18n="directory_title">商戶目錄</h2><span class="count" id="count"></span></div>
+    <input id="search" type="search" data-i18n-ph="search_ph" placeholder="搜尋行業、地區、服務，例如：沙田 裝修">
+    <div id="listings"></div>
+  </section>
+
+  <section id="submit">
+    <div class="section-head"><h2 data-i18n="submit_title">免費上架</h2><span class="stamp" data-i18n="no_signup">免註冊</span></div>
+    <p class="muted" data-i18n="submit_intro">俾公司網站連結，或者用口講／打字講你做咩。我哋整理好，俾你確認先公開。</p>
+    <form id="submit-form">
+      <label><span data-i18n="f_name">公司名</span> *<input name="name" required></label>
+      <label><span data-i18n="f_phone">聯絡電話／WhatsApp</span> *<input name="phone" required></label>
+      <label><span data-i18n="f_website">公司網站連結</span><input name="website" type="url" placeholder="https://"></label>
+      <label><span data-i18n="f_desc">介紹你間公司（打字，或者撳咪講）</span>
+        <textarea name="description" rows="5" data-i18n-ph="desc_ph" placeholder="例如：我哋喺沙田做裝修，主要做公屋翻新同廚房，平均一單 25 萬，星期一至六 9 點到 7 點……"></textarea>
+      </label>
+      <button type="button" id="voice" class="btn ghost" data-i18n="voice">用口講</button>
+      <label><span data-i18n="f_recovery">後備聯絡（唔見編輯密碼時用，唔公開）</span><input name="recovery_contact" data-i18n-ph="recovery_ph" placeholder="WhatsApp 或電郵"></label>
+      <button class="btn" type="submit" data-i18n="submit_btn">整理資料，俾我預覽</button>
+      <p id="submit-msg" class="muted"></p>
+    </form>
+    <form id="preview-form" hidden>
+      <h3 data-i18n="preview_title">預覽：確認資料先公開</h3>
+      <div id="preview-fields"></div>
+      <button class="btn" type="submit" data-i18n="publish_btn">確認無誤，正式上架</button>
+      <p id="preview-msg" class="muted"></p>
+    </form>
+    <div id="published" hidden></div>
+  </section>
+
+  <section id="edit">
+    <div class="section-head"><h2 data-i18n="edit_title">編輯我嘅資料</h2></div>
+    <p class="muted" data-i18n="edit_intro">輸入上架時攞到嘅編輯密碼，就可以改自己公司資料，唔使帳戶。</p>
+    <form id="edit-load-form">
+      <label><span data-i18n="f_slug">商戶代號</span><input name="slug" required placeholder="business-xxxxxx"></label>
+      <label><span data-i18n="f_code">編輯密碼</span><input name="edit_code" required placeholder="HK-XXXX-XXXX"></label>
+      <button class="btn" type="submit" data-i18n="load_btn">載入我嘅資料</button>
+      <p id="edit-msg" class="muted"></p>
+    </form>
+    <form id="edit-form" hidden>
+      <div id="edit-fields"></div>
+      <button class="btn" type="submit" data-i18n="save_btn">儲存修改</button>
+    </form>
+  </section>
+</main>
+<footer>
+  <span data-i18n="footer">AI 黃頁 · 商戶資料由商戶提供，未驗證嘅會標明。</span>
+  <a href="/llms.txt">/llms.txt</a>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

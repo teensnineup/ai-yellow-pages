@@ -1,0 +1,72 @@
+/* 印刷黃頁風：黃紙、黑墨、粗線、襯線字。唔用漸變、唔用玻璃、唔用圓角卡片。 */
+:root{
+  --paper:#f7f2e3; --yellow:#ffd400; --ink:#141414; --muted:#5a5546;
+  --line:#141414; --soft:#ddd3b8; --red:#b3261e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"PingFang HK","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65}
+h1,h2,h3,.logo{font-family:Georgia,"Songti TC","PMingLiU",serif}
+a{color:var(--ink);text-underline-offset:3px}
+.topbar{display:flex;justify-content:space-between;align-items:center;
+  background:var(--ink);color:var(--yellow);padding:6px 5vw;
+  font-size:13px;letter-spacing:.12em}
+.langs button{background:none;border:1px solid var(--yellow);color:var(--yellow);
+  padding:1px 10px;margin-left:6px;cursor:pointer;font:inherit}
+.langs button.active{background:var(--yellow);color:var(--ink);font-weight:700}
+header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;
+  background:var(--yellow);padding:22px 5vw 16px;border-bottom:4px solid var(--ink)}
+.logo{font-size:44px;font-weight:900;letter-spacing:.02em;text-decoration:none;line-height:1}
+.logo span{margin-left:6px}
+nav a{margin-left:22px;font-weight:700;text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--ink)}
+main{max-width:920px;margin:0 auto;padding:0 20px 70px}
+.hero{padding:56px 0 42px;border-bottom:2px solid var(--ink)}
+.kicker{font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.25em;
+  text-transform:uppercase;margin:0 0 14px}
+.hero h1{font-size:clamp(38px,7vw,66px);line-height:1.18;margin:0 0 18px;font-weight:900}
+.lede{font-size:19px;max-width:620px;margin:0 0 28px}
+.btn{display:inline-block;background:var(--ink);color:var(--yellow);border:2px solid var(--ink);
+  padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--yellow);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);margin-bottom:16px}
+.btn.ghost:hover{background:var(--ink);color:var(--yellow)}
+.hero-note{margin-top:26px;display:flex;gap:0;flex-wrap:wrap;font-size:14px}
+.hero-note span{border:1.5px solid var(--ink);padding:4px 14px;margin:0 -1.5px -1.5px 0;background:#fffdf4}
+section{padding:40px 0;border-bottom:2px solid var(--ink)}
+.section-head{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--ink);
+  padding-bottom:8px;margin-bottom:20px}
+.section-head h2{font-size:30px;margin:0}
+.count{font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-size:14px}
+.stamp{border:2px solid var(--red);color:var(--red);padding:0 10px;font-weight:700;
+  transform:rotate(-3deg);font-size:14px}
+.muted{color:var(--muted)}
+#search{width:100%;max-width:560px;padding:12px 14px;border:2px solid var(--ink);
+  background:#fffdf4;font:inherit;margin-bottom:8px}
+.entry{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:start;
+  padding:20px 4px;border-bottom:1px solid var(--soft)}
+.entry .no{font-family:ui-monospace,Menlo,monospace;font-size:15px;color:var(--muted);padding-top:6px}
+.entry h3{margin:0 0 4px;font-size:23px}
+.entry h3 a{text-decoration:none}.entry h3 a:hover{text-decoration:underline}
+.entry p{margin:4px 0}
+.meta{font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.badge{display:inline-block;border:1.5px solid var(--ink);padding:0 8px;font-size:12.5px;
+  font-weight:700;margin-right:8px;background:#fffdf4}
+.badge.unverified{border-color:var(--red);color:var(--red)}
+.entry .side{text-align:right;font-size:14px;white-space:nowrap}
+.entry .side .phone{font-family:ui-monospace,Menlo,monospace;font-size:17px;font-weight:700}
+label{display:block;margin:16px 0;font-weight:700}
+input,textarea{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--ink);
+  background:#fffdf4;font:inherit;border-radius:0}
+input:focus,textarea:focus{outline:3px solid var(--yellow)}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:30px;font-weight:700;letter-spacing:3px;
+  background:var(--ink);color:var(--yellow);padding:18px;text-align:center;margin:14px 0}
+#detail h1{font-size:42px;margin:0 0 10px}
+#detail ul{padding-left:20px}
+footer{padding:26px 5vw;background:var(--yellow);border-top:4px solid var(--ink);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px}
+@media(max-width:640px){
+  .entry{grid-template-columns:1fr}.entry .no{display:none}.entry .side{text-align:left}
+  nav a{margin-left:0;margin-right:18px}.logo{font-size:36px}
+}
