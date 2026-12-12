@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim or remove a listing — AI Yellow Pages</title>
+<meta name="description" content="Claim your business listing, request a correction, or ask for removal from AI Yellow Pages.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="topbar"><span>Hong Kong business directory · made for AI to read</span></div>
+<header>
+  <a class="logo" href="/">AI <span>Yellow Pages</span></a>
+  <nav><a href="/#directory">Directory</a><a href="/#submit">List free</a><a href="/report">Report</a><a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+<section>
+  <div class="section-head"><h2>Claim, correct, or remove a listing</h2></div>
+  <p class="muted">Some listings are compiled from publicly available business information and marked
+  <b>Unverified</b>. If this is your business, claim it to verify and edit the details yourself —
+  or ask us to correct or remove it. We act on removal requests promptly.</p>
+  <form id="claim-form">
+    <label>Listing code (slug) *<input name="slug" required placeholder="business-xxxxxx"></label>
+    <label>Request type *
+      <select name="type" style="width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid #141414;background:#fffdf4;font:inherit">
+        <option value="claim">Claim this business (I am the owner)</option>
+        <option value="correction">Correct the details</option>
+        <option value="removal">Remove this listing</option>
+      </select>
+    </label>
+    <label>Your contact (WhatsApp or email) *<input name="contact" required placeholder="So we can verify and reply"></label>
+    <label>Message<textarea name="message" rows="4" placeholder="Anything we should know — e.g. correct phone number, proof of ownership"></textarea></label>
+    <button class="btn" type="submit">Send request</button>
+    <p id="msg" class="muted"></p>
+  </form>
+</section>
+</main>
+<footer><span>AI Yellow Pages · Compiled from publicly available information; unverified listings are marked and can be claimed, corrected or removed.</span><a href="/llms.txt">/llms.txt</a></footer>
+<script>
+const slug = new URLSearchParams(location.search).get('slug');
+if (slug) document.querySelector('input[name=slug]').value = slug;
+document.querySelector('#claim-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const body = Object.fromEntries(new FormData(e.target).entries());
+  const res = await fetch('/api/claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  document.querySelector('#msg').textContent = res.ok
+    ? 'Request received. We will contact you to verify.'
+    : 'Something failed, please retry.';
+  if (res.ok) e.target.reset();
+});
+</script>
+</body>
+</html>

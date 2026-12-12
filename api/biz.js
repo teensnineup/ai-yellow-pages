@@ -39,7 +39,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
   <nav><a href="/#directory">Directory</a><a href="/#submit">List free</a><a href="/llms.txt">llms.txt</a></nav>
 </header>
 <main><section id="detail">${body}</section></main>
-<footer><span>AI Yellow Pages · Details supplied by businesses; unverified listings are marked.</span><a href="/llms.txt">/llms.txt</a></footer>
+<footer><span>AI Yellow Pages · Compiled from publicly available information; unverified listings are marked and can be claimed, corrected or removed.</span><a href="/llms.txt">/llms.txt</a></footer>
 </body>
 </html>`;
 }
@@ -92,7 +92,8 @@ ${website ? `<li>Website: <a href="${esc(website)}" rel="noopener">${esc(website
 </ul>
 ${l.cases?.length ? `<h3>Past work</h3><ul>${l.cases.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
 ${l.faqs?.length ? `<h3>Common questions</h3>${l.faqs.map((f) => `<p><strong>${esc(f.q)}</strong><br>${esc(f.a)}</p>`).join('')}` : ''}
-<p><a href="/biz/${esc(l.slug)}/llms.txt">llms.txt for AI</a></p>`;
+<p><a href="/biz/${esc(l.slug)}/llms.txt">llms.txt for AI</a> · <a href="/claim?slug=${esc(l.slug)}">Claim, correct, or remove this listing</a></p>
+<p class="meta">Compiled from publicly available business information. Unverified listings have not been confirmed by the business.</p>`;
     return res.send(page({
       title: `${l.name}${l.district || l.category ? `（${[l.district, l.category].filter(Boolean).join(' ')}）` : ''} — AI Yellow Pages`,
       description,

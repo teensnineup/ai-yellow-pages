@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/claim",
+      "destination": "/claim.html"
+    },
+    {
       "source": "/report",
       "destination": "/api/report"
     },

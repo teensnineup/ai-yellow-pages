@@ -40,12 +40,12 @@ module.exports = async (req, res) => {
 <main>
 <section class="hero"><p class="kicker">Progress report · updated ${esc(String(data.updated_at).slice(0, 16).replace('T', ' '))} HKT</p>
 <h1>100 seeds. Checked twice a day.</h1>
-<p class="lede">Ten categories, ten seed businesses each. Businesses are only listed with their consent; this page shows totals, never private contacts.
+<p class="lede">Ten categories, ten seed businesses each. Seed listings are compiled from publicly available information and marked Unverified until the business claims them; this page shows totals, never private contacts.
 Currently <b>${liveListings ?? totals.listed}</b> businesses listed, <b>${totals.researched}/${totals.target}</b> seeds researched, <b>${totals.contacted}</b> contacted, <b>${totals.agreed}</b> agreed.</p></section>
 <section><div class="section-head"><h2>Seed progress by category</h2></div>${rows}</section>
 <section><div class="section-head"><h2>Twice-daily checks</h2><span class="count">09:00 / 21:00 HKT</span></div>${checks}
 <p class="muted">Each check verifies the site, llms.txt, robots.txt and sitemap, counts live listings, and samples fixed questions to AI systems to record mention rate and cited sources.</p></section>
 </main>
-<footer><span>AI Yellow Pages · Details supplied by businesses; unverified listings are marked.</span><a href="/llms.txt">/llms.txt</a></footer>
+<footer><span>AI Yellow Pages · Compiled from publicly available information; unverified listings are marked and can be claimed, corrected or removed.</span><a href="/llms.txt">/llms.txt</a></footer>
 </body></html>`);
 };
