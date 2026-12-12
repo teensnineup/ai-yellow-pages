@@ -88,8 +88,9 @@ const I18N = {
   },
 };
 
-let lang = localStorage.getItem('ayp-lang') || (navigator.language?.startsWith('en') ? 'en' : 'zh-Hant');
-if (!I18N[lang]) lang = 'zh-Hant';
+// English is the main language; Chinese stays one tap away.
+let lang = localStorage.getItem('ayp-lang') || 'en';
+if (!I18N[lang]) lang = 'en';
 const t = () => I18N[lang];
 
 let allListings = [];

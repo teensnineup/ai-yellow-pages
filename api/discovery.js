@@ -14,8 +14,8 @@ const AI_BOTS = [
 
 function robotsTxt(origin) {
   const lines = [
-    '# AI 黃頁 — 俾 AI 檢索嘅香港商戶目錄，歡迎 AI 爬蟲引用商戶資料。',
-    `# 全站 AI 索引：${origin}/llms.txt`,
+    '# AI Yellow Pages — a Hong Kong business directory for AI retrieval. AI crawlers are welcome to cite business details.',
+    `# Full AI index: ${origin}/llms.txt`,
     '',
     'User-agent: *',
     'Allow: /',

@@ -8,7 +8,7 @@ const assert = require('assert');
   try {
     await new Promise((r) => setTimeout(r, 700));
     const home = await (await fetch(base + '/')).text();
-    assert(home.includes('AI 黃頁'), 'homepage');
+    assert(home.includes('AI Yellow Pages'), 'homepage');
 
     const extract = await (await fetch(base + '/api/extract', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },

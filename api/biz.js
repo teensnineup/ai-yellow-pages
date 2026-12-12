@@ -18,7 +18,7 @@ function safeUrl(v) {
 
 function page({ title, description, canonical, body, jsonLd }) {
   return `<!doctype html>
-<html lang="zh-Hant-HK">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,13 +33,13 @@ function page({ title, description, canonical, body, jsonLd }) {
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>
-<div class="topbar"><span>香港商戶目錄 · 俾 AI 睇嘅一本</span></div>
+<div class="topbar"><span>Hong Kong business directory · made for AI to read</span></div>
 <header>
-  <a class="logo" href="/">AI<span>黃頁</span></a>
-  <nav><a href="/#directory">商戶目錄</a><a href="/#submit">免費上架</a><a href="/llms.txt">llms.txt</a></nav>
+  <a class="logo" href="/">AI <span>Yellow Pages</span></a>
+  <nav><a href="/#directory">Directory</a><a href="/#submit">List free</a><a href="/llms.txt">llms.txt</a></nav>
 </header>
 <main><section id="detail">${body}</section></main>
-<footer><span>AI 黃頁 · 商戶資料由商戶提供，未驗證嘅會標明。</span><a href="/llms.txt">/llms.txt</a></footer>
+<footer><span>AI Yellow Pages · Details supplied by businesses; unverified listings are marked.</span><a href="/llms.txt">/llms.txt</a></footer>
 </body>
 </html>`;
 }
@@ -52,17 +52,17 @@ module.exports = async (req, res) => {
     const row = await getListing(slug);
     if (!row) {
       return res.status(404).send(page({
-        title: '搵唔到呢間商戶 — AI 黃頁',
-        description: '呢個商戶頁面唔存在，或者已經下架。',
+        title: 'Business not found — AI Yellow Pages',
+        description: 'This business page does not exist or has been removed.',
         canonical: `${origin}/biz/${encodeURIComponent(slug)}`,
-        body: '<h1>搵唔到呢間商戶</h1><p>呢頁唔存在，或者已經下架。<a href="/#directory">返去商戶目錄</a></p>',
+        body: '<h1>Business not found</h1><p>This page does not exist or has been removed. <a href="/#directory">Back to the directory</a></p>',
       }));
     }
     const l = publicView(row);
     const canonical = `${origin}/biz/${l.slug}`;
     const website = safeUrl(l.website);
     const description = l.description
-      || `${l.district || ''}${l.category || ''}商戶${l.services?.length ? '：' + l.services.join('、') : ''}`;
+      || `${[l.district, l.category].filter(Boolean).join(' ')} business${l.services?.length ? ': ' + l.services.join(', ') : ''}`;
     const jsonLd = {
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
@@ -78,23 +78,23 @@ module.exports = async (req, res) => {
       })),
     };
     const rows = [
-      ['服務', (l.services || []).join('、')],
-      ['價錢範圍', l.price_range],
-      ['營業時間', l.hours],
-      ['電話／WhatsApp', l.phone],
+      ['Services', (l.services || []).join(', ')],
+      ['Price range', l.price_range],
+      ['Opening hours', l.hours],
+      ['Phone / WhatsApp', l.phone],
     ].filter(([, v]) => v);
     const body = `<h1>${esc(l.name)}</h1>
-<p class="meta">${l.district ? `<b>${esc(l.district)}</b> · ` : ''}${l.category ? `${esc(l.category)} · ` : ''}<span class="badge ${l.verified ? '' : 'unverified'}">${l.verified ? '已驗證' : '未驗證'}</span></p>
+<p class="meta">${l.district ? `<b>${esc(l.district)}</b> · ` : ''}${l.category ? `${esc(l.category)} · ` : ''}<span class="badge ${l.verified ? '' : 'unverified'}">${l.verified ? 'Verified' : 'Unverified'}</span></p>
 ${l.description ? `<p>${esc(l.description)}</p>` : ''}
 <ul>
-${rows.map(([k, v]) => `<li>${k}：${esc(v)}</li>`).join('\n')}
-${website ? `<li>網站：<a href="${esc(website)}" rel="noopener">${esc(website)}</a></li>` : ''}
+${rows.map(([k, v]) => `<li>${k}: ${esc(v)}</li>`).join('\n')}
+${website ? `<li>Website: <a href="${esc(website)}" rel="noopener">${esc(website)}</a></li>` : ''}
 </ul>
-${l.cases?.length ? `<h3>案例</h3><ul>${l.cases.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
-${l.faqs?.length ? `<h3>常見問題</h3>${l.faqs.map((f) => `<p><strong>${esc(f.q)}</strong><br>${esc(f.a)}</p>`).join('')}` : ''}
-<p><a href="/biz/${esc(l.slug)}/llms.txt">俾 AI 睇嘅資料（llms.txt）</a></p>`;
+${l.cases?.length ? `<h3>Past work</h3><ul>${l.cases.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+${l.faqs?.length ? `<h3>Common questions</h3>${l.faqs.map((f) => `<p><strong>${esc(f.q)}</strong><br>${esc(f.a)}</p>`).join('')}` : ''}
+<p><a href="/biz/${esc(l.slug)}/llms.txt">llms.txt for AI</a></p>`;
     return res.send(page({
-      title: `${l.name}${l.district || l.category ? `（${[l.district, l.category].filter(Boolean).join(' ')}）` : ''} — AI 黃頁`,
+      title: `${l.name}${l.district || l.category ? `（${[l.district, l.category].filter(Boolean).join(' ')}）` : ''} — AI Yellow Pages`,
       description,
       canonical,
       body,
