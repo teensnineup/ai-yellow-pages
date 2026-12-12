@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/report",
+      "destination": "/api/report"
+    },
+    {
       "source": "/llms.txt",
       "destination": "/api/llms"
     },
