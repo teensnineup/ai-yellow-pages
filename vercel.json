@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/guide/:slug",
+      "destination": "/api/guide?slug=:slug"
+    },
+    {
       "source": "/district/:district",
       "destination": "/api/category?district=:district"
     },
