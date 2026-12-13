@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/district/:district",
+      "destination": "/api/category?district=:district"
+    },
+    {
+      "source": "/category/:slug",
+      "destination": "/api/category?slug=:slug"
+    },
+    {
       "source": "/claim",
       "destination": "/claim.html"
     },

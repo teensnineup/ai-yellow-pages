@@ -38,6 +38,15 @@ function sitemapXml(listings, origin) {
     { loc: `${origin}/`, changefreq: 'daily', priority: '1.0' },
     { loc: `${origin}/llms.txt`, changefreq: 'daily', priority: '0.9' },
   ];
+  const slugify = (x) => String(x).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  for (const cat of [...new Set(listings.map((l) => l.category).filter(Boolean))]) {
+    urls.push({ loc: `${origin}/category/${slugify(cat)}`, changefreq: 'weekly', priority: '0.9' });
+  }
+  const districtCounts = {};
+  for (const l of listings) if (l.district) districtCounts[l.district] = (districtCounts[l.district] || 0) + 1;
+  for (const [district, n] of Object.entries(districtCounts)) {
+    if (n >= 2) urls.push({ loc: `${origin}/district/${encodeURIComponent(district)}`, changefreq: 'weekly', priority: '0.8' });
+  }
   for (const row of listings) {
     const lastmod = row.updated_at ? String(row.updated_at).slice(0, 10) : null;
     urls.push({ loc: `${origin}/biz/${row.slug}`, lastmod, changefreq: 'weekly', priority: '0.8' });
