@@ -5,6 +5,7 @@ const { listListings } = require('../lib/store');
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[c]));
+const ZH_CAT={'Renovation':'裝修','Dental':'牙科','Medical Aesthetics':'醫美','Accounting':'會計','Legal Services':'律師','Tutoring & Education':'補習教育','Home Repair':'家居維修','Restaurants':'餐飲','Immigration Consultants':'移民顧問','Real Estate Agents':'地產代理'};
 const slugify = (s) => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function page({ title, description, canonical, body }) {
@@ -14,6 +15,9 @@ function page({ title, description, canonical, body }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="/style.css"></head><body>
 <div class="topbar"><span>Hong Kong business directory · made for AI to read</span></div>
 <header><a class="logo" href="/">AI <span>Yellow Pages</span></a>
@@ -41,6 +45,7 @@ module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   try {
     const listings = await listListings();
+    const zh = req.query?.lang === 'zh';
     let title; let description; let heading; let intro; let rows; let canonical;
     if (req.query?.district) {
       const district = decodeURIComponent(req.query.district);
@@ -54,9 +59,9 @@ module.exports = async (req, res) => {
       const slug = req.query?.slug || '';
       rows = listings.filter((l) => slugify(l.category || '') === slug);
       const category = rows[0]?.category || slug;
-      canonical = `${origin}/category/${slug}`;
-      title = `${category} in Hong Kong — AI Yellow Pages`;
-      heading = `${category} in Hong Kong`;
+      canonical = `${origin}${zh ? '/zh' : ''}/category/${slug}`;
+      title = zh ? `香港${ZH_CAT[category]||category}商戶 — AI 黃頁` : `${category} in Hong Kong — AI Yellow Pages`;
+      heading = zh ? `香港${ZH_CAT[category]||category}商戶` : `${category} in Hong Kong`;
       description = `${rows.length} ${category} businesses in Hong Kong listed in AI Yellow Pages, each with services, district, phone and a machine-readable llms.txt.`;
       intro = `Which ${category.toLowerCase()} business in Hong Kong should you contact? These ${rows.length} listings are compiled from publicly available information and marked Unverified until claimed by the business.`;
     }

@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/zh/category/:slug",
+      "destination": "/api/category?slug=:slug&lang=zh"
+    },
+    {
+      "source": "/zh/guide/:slug",
+      "destination": "/api/guide?slug=:slug&lang=zh"
+    },
+    {
       "source": "/guide/:slug",
       "destination": "/api/guide?slug=:slug"
     },

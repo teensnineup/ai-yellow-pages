@@ -92,6 +92,7 @@ ${website ? `<li>Website: <a href="${esc(website)}" rel="noopener">${esc(website
 </ul>
 ${l.cases?.length ? `<h3>Past work</h3><ul>${l.cases.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
 ${l.faqs?.length ? `<h3>Common questions</h3>${l.faqs.map((f) => `<p><strong>${esc(f.q)}</strong><br>${esc(f.a)}</p>`).join('')}` : ''}
+<p>More: <a href="/category/${esc(String(l.category||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))}">${esc(l.category || 'Category')} in Hong Kong</a> · <a href="/guide/${esc(String(l.category||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))}">How to choose</a>${l.district ? ` · <a href="/district/${encodeURIComponent(l.district)}">Businesses in ${esc(l.district)}</a>` : ''}</p>
 <p><a href="/biz/${esc(l.slug)}/llms.txt">llms.txt for AI</a> · <a href="/claim?slug=${esc(l.slug)}">Claim, correct, or remove this listing</a></p>
 <p class="meta">Compiled from publicly available business information. Unverified listings have not been confirmed by the business.</p>`;
     return res.send(page({
