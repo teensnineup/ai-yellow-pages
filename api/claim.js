@@ -1,7 +1,9 @@
+const { rateLimited } = require('../lib/ratelimit');
 // Claim / removal requests for listings created from public data.
 // Stored privately in Supabase claim_requests; never shown publicly.
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  if (rateLimited(req, { limit: 5 })) return res.status(429).json({ error: 'Too many requests, try again later' });
   const { slug, type, contact, message } = req.body || {};
   if (!slug || !['claim', 'removal', 'correction'].includes(type) || !contact) {
     return res.status(400).json({ error: 'slug, type (claim/removal/correction) and contact are required' });

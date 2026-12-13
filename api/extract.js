@@ -1,3 +1,4 @@
+const { rateLimited } = require('../lib/ratelimit');
 const dns = require('dns').promises;
 const net = require('net');
 
@@ -64,6 +65,7 @@ function heuristicExtract({ name, phone, website, description }) {
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  if (rateLimited(req, { limit: 10 })) return res.status(429).json({ error: 'Too many requests, try again later' });
   try {
     const b = req.body || {};
     let siteText = '';

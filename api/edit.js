@@ -1,3 +1,4 @@
+const { rateLimited } = require('../lib/ratelimit');
 const { getListing, updateListing, hashEditCode, publicView } = require('../lib/store');
 
 function clean(v, max = 500) { return String(v || '').trim().slice(0, max); }
@@ -8,6 +9,7 @@ function cleanList(v, maxItems = 12) {
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  if (rateLimited(req, { limit: 20 })) return res.status(429).json({ error: 'Too many requests, try again later' });
   try {
     const b = req.body || {};
     const slug = clean(b.slug, 120);
