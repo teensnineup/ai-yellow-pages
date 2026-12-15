@@ -7,7 +7,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({
 }[c]));
 
 module.exports = async (req, res) => {
-  const origin = `https://${req.headers.host}`;
+  const origin = 'https://llmspages.com';
   let liveListings = null;
   try { liveListings = (await listListings()).length; } catch { liveListings = null; }
   const totals = data.categories.reduce((a, c) => ({

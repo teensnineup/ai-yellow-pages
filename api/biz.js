@@ -45,7 +45,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 }
 
 module.exports = async (req, res) => {
-  const origin = `https://${req.headers.host}`;
+  const origin = 'https://llmspages.com';
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   try {
     const slug = req.query?.slug || '';

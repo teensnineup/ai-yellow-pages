@@ -2,7 +2,7 @@ const { listListings, getListing, publicView } = require('../lib/store');
 const { listingLlms, indexLlms } = require('../lib/llms');
 
 module.exports = async (req, res) => {
-  const origin = `https://${req.headers.host}`;
+  const origin = 'https://llmspages.com';
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   try {
     const slug = req.query?.slug;

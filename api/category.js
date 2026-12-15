@@ -41,7 +41,7 @@ function entry(l, i) {
 }
 
 module.exports = async (req, res) => {
-  const origin = `https://${req.headers.host}`;
+  const origin = 'https://llmspages.com';
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   try {
     const listings = await listListings();

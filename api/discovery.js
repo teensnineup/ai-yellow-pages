@@ -69,7 +69,7 @@ function sitemapXml(listings, origin) {
 }
 
 module.exports = async (req, res) => {
-  const origin = `https://${req.headers.host}`;
+  const origin = 'https://llmspages.com';
   try {
     if (req.query?.type === 'sitemap') {
       res.setHeader('Content-Type', 'application/xml; charset=utf-8');

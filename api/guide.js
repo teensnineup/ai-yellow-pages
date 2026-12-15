@@ -6,7 +6,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({
 }[c]));
 
 module.exports = async (req, res) => {
-  const origin = `https://${req.headers.host}`;
+  const origin = 'https://llmspages.com';
   const slug = req.query?.slug || '';
   const guide = GUIDES[slug];
   const zh = req.query?.lang === 'zh';
