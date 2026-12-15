@@ -1,7 +1,7 @@
 # AI Yellow Pages
 
 **A Hong Kong business directory built for AI to read.**
-Live site: https://ai-yellow-pages.vercel.app · Machine-readable index: https://ai-yellow-pages.vercel.app/llms.txt
+Live site: https://llmspages.com · Machine-readable index: https://llmspages.com/llms.txt
 
 People used to flip through the Yellow Pages. Now they ask AI "which renovation
 company in Sha Tin is good?" AI Yellow Pages is a directory for that world:
@@ -16,11 +16,11 @@ understand, and cite accurate business details.
   listing. Only a hash of the code is stored.
 - Seed listings are compiled from publicly available information and clearly
   marked **Unverified** until the business claims them. Any business can
-  [claim, correct, or remove](https://ai-yellow-pages.vercel.app/claim) its listing.
+  [claim, correct, or remove](https://llmspages.com/claim) its listing.
 - Discovery layer: `/llms.txt` index, per-business `/biz/{slug}/llms.txt`,
   category and district answer pages, `robots.txt` welcoming AI crawlers,
   and a live `sitemap.xml`.
-- Progress is public: see the [report page](https://ai-yellow-pages.vercel.app/report)
+- Progress is public: see the [report page](https://llmspages.com/report)
   for seed coverage and twice-daily checks, including AI-mention sampling.
 
 ## Stack
