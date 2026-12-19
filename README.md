@@ -41,3 +41,22 @@ node dev-server.js
 
 Without Supabase env vars the app falls back to in-memory storage, and without
 a DeepSeek key extraction runs in manual mode.
+
+## OpenStreetMap staging importer
+
+`scripts/import_overpass.py` pulls Hong Kong business POIs for the 10 seed
+categories from the free, keyless OpenStreetMap Overpass API and writes a
+staging candidate list plus data-quality report to
+`seeds/staging-overpass/` (candidates.json, report.json, REPORT.md),
+deduped against `seeds/seeds.json`. It never publishes listings — a new
+batch requires owner approval first.
+
+Data: © OpenStreetMap contributors, under the Open Database License
+(ODbL), https://www.openstreetmap.org/copyright — any published listing
+derived from it must credit "© OpenStreetMap contributors"; a derived
+database published for extraction must be offered under ODbL.
+
+```bash
+python3 scripts/import_overpass.py            # all 10 categories (~10 min, polite pacing)
+python3 scripts/import_overpass.py --only dental,restaurant   # re-run some, merges
+```
