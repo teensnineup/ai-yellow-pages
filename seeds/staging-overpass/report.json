@@ -1,0 +1,116 @@
+{
+ "generated_at": "2026-12-19T03:51:57.972483+00:00",
+ "existing_seed_records": 100,
+ "categories": {
+  "renovation": {
+   "label": "裝修",
+   "total": 62,
+   "new_candidates": 61,
+   "phone_pct": 14.5,
+   "website_pct": 24.2,
+   "opening_hours_pct": 9.7,
+   "address_pct": 72.6,
+   "with_phone_and_website": 7,
+   "with_phone": 8
+  },
+  "dental": {
+   "label": "牙科",
+   "total": 58,
+   "new_candidates": 56,
+   "phone_pct": 12.1,
+   "website_pct": 5.2,
+   "opening_hours_pct": 10.3,
+   "address_pct": 67.2,
+   "with_phone_and_website": 3,
+   "with_phone": 7
+  },
+  "medical-aesthetics": {
+   "label": "醫美",
+   "total": 54,
+   "new_candidates": 54,
+   "phone_pct": 1.9,
+   "website_pct": 3.7,
+   "opening_hours_pct": 3.7,
+   "address_pct": 64.8,
+   "with_phone_and_website": 0,
+   "with_phone": 1
+  },
+  "accounting": {
+   "label": "會計",
+   "total": 3,
+   "new_candidates": 2,
+   "phone_pct": 100.0,
+   "website_pct": 66.7,
+   "opening_hours_pct": 33.3,
+   "address_pct": 66.7,
+   "with_phone_and_website": 1,
+   "with_phone": 2
+  },
+  "legal": {
+   "label": "法律",
+   "total": 6,
+   "new_candidates": 6,
+   "phone_pct": 33.3,
+   "website_pct": 66.7,
+   "opening_hours_pct": 50.0,
+   "address_pct": 66.7,
+   "with_phone_and_website": 2,
+   "with_phone": 2
+  },
+  "tutoring": {
+   "label": "補習教育",
+   "total": 76,
+   "new_candidates": 75,
+   "phone_pct": 13.2,
+   "website_pct": 14.5,
+   "opening_hours_pct": 14.5,
+   "address_pct": 55.3,
+   "with_phone_and_website": 4,
+   "with_phone": 9
+  },
+  "home-repair": {
+   "label": "家居維修",
+   "total": 143,
+   "new_candidates": 143,
+   "phone_pct": 18.2,
+   "website_pct": 7.0,
+   "opening_hours_pct": 9.1,
+   "address_pct": 64.3,
+   "with_phone_and_website": 7,
+   "with_phone": 26
+  },
+  "restaurant": {
+   "label": "餐飲",
+   "total": 5081,
+   "new_candidates": 5041,
+   "phone_pct": 19.3,
+   "website_pct": 10.9,
+   "opening_hours_pct": 22.5,
+   "address_pct": 53.0,
+   "with_phone_and_website": 294,
+   "with_phone": 956
+  },
+  "immigration": {
+   "label": "移民顧問",
+   "total": 0,
+   "new_candidates": 0,
+   "phone_pct": 0,
+   "website_pct": 0,
+   "opening_hours_pct": 0,
+   "address_pct": 0,
+   "with_phone_and_website": 0,
+   "with_phone": 0
+  },
+  "real-estate": {
+   "label": "地產代理",
+   "total": 326,
+   "new_candidates": 326,
+   "phone_pct": 12.3,
+   "website_pct": 1.8,
+   "opening_hours_pct": 7.4,
+   "address_pct": 69.3,
+   "with_phone_and_website": 3,
+   "with_phone": 40
+  }
+ }
+}
