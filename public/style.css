@@ -70,3 +70,7 @@ footer{padding:26px 5vw;background:var(--yellow);border-top:4px solid var(--ink)
   .entry{grid-template-columns:1fr}.entry .no{display:none}.entry .side{text-align:left}
   nav a{margin-left:0;margin-right:18px}.logo{font-size:36px}
 }
+.table-wrap{overflow-x:auto}
+table.compare{border-collapse:collapse;width:100%;font-size:15px;background:#fffdf4}
+table.compare th,table.compare td{border:1.5px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
+table.compare th{background:var(--yellow)}
